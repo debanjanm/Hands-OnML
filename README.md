@@ -1,15 +1,35 @@
 # Hands-OnML
-Classic machine learning algorithms implemented with NumPy, alongside scikit-learn versions for comparison.
 
-- Regression: linear, ridge, lasso, logistic
-- Trees and margins: decision tree, SVM
-- Neighbors and clustering: kNN, k-means
-- Dimensionality reduction: PCA
+Applied machine learning with real libraries: how to frame a problem, build a pipeline you can trust, choose and tune a model, explain it, track it and ship it. Each numbered unit is a folder of notebooks that run top to bottom, end sections with asserts, and need no downloads.
 
-## Library tutorials
-- `02-PySpark-DataFrames-MLlib.py`: Spark DataFrames, SQL and MLlib regression, asserted against scikit-learn (needs Java 17+, `pip install pyspark scikit-learn pandas`).
-- `02-MLflow-Tracking.py`: log params and metrics per run, save and reload a model, pick the best run (`pip install mlflow scikit-learn`; tracks to a local SQLite file).
+For how the algorithms work inside (in plain numpy), see [From-ScratchML](https://github.com/debanjanm/From-ScratchML). NumPy, pandas and Polars are in [Hands-OnProgramming](https://github.com/debanjanm/Hands-OnProgramming); neural networks are in [Hands-OnDL](https://github.com/debanjanm/Hands-OnDL).
 
-- `03-Sklearn-Pipelines-And-Model-Selection.py`: estimator API, `ColumnTransformer` + `Pipeline` (imputing, scaling, one-hot), cross-validation, `GridSearchCV`, metrics, a custom transformer, saving with joblib (`pip install scikit-learn pandas joblib`).
+## Units
 
-Each script ends with asserts and prints `ok`; run with `python <script>`.
+| Unit | You'll learn | Status |
+|---|---|---|
+| `01_workflow` | Framing a problem, baselines, splits, leakage, metrics, cross-validation | planned |
+| `02_sklearn_core` | Estimator API, `Pipeline`, `ColumnTransformer`, custom transformers, saving models | script `01-Pipelines-And-Model-Selection.py` (notebook planned) |
+| `03_supervised_models` | Linear, trees, SVM, kNN, naive Bayes, calibration, compared on the same data | planned |
+| `04_ensembles_and_boosting` | Random forest, gradient boosting, XGBoost, LightGBM, early stopping | planned |
+| `05_feature_engineering` | Encoding, scaling, missing values, dates, text, selection, imbalance | planned |
+| `06_tuning_and_validation` | Grid and random search, Optuna, learning curves, nested and time-aware CV | planned |
+| `07_interpretation` | Permutation importance, partial dependence, SHAP, error analysis | planned |
+| `08_unsupervised` | Clustering, PCA, anomaly detection | planned |
+| `09_time_series` | Baselines, lag features, ARIMA and ETS, forecasting validation | planned |
+| `10_tracking_and_serving` | MLflow runs and registry, serving with FastAPI, drift checks | script `01-MLflow-Tracking.py` |
+| `11_scaling_up` | Spark DataFrames and MLlib, Polars lazy queries | script `01-PySpark-DataFrames-MLlib.py` |
+| `12_projects` | Three end-to-end projects | planned |
+
+Still at the top level until they are folded into units 03 and 08: `01-Linear_Regression-Sklearn.py`, `PCA-Sklearn.py`.
+
+## Setup and checking
+
+```bash
+pip install -r requirements.txt
+python run_notebooks.py            # PASS / SKIP / FAIL per unit; exit code 1 on any FAIL
+python run_notebooks.py 02 10      # only paths containing "02" or "10"
+python run_notebooks.py --save     # also write fresh outputs back into the notebooks
+```
+
+A unit is skipped, not failed, when an optional library is missing or Java is not installed (Spark needs Java 17+). There is no CI; the runner is the check.

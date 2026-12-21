@@ -14,7 +14,9 @@ from sklearn.model_selection import train_test_split
 
 workdir = tempfile.mkdtemp()
 mlflow.set_tracking_uri(f"sqlite:///{os.path.join(workdir, 'mlflow.db')}")
-mlflow.set_experiment("ridge-alpha-sweep")
+# Without artifact_location MLflow writes models to ./mlruns in the current folder, even with a SQLite store.
+exp_id = mlflow.create_experiment("ridge-alpha-sweep", artifact_location=os.path.join(workdir, "artifacts"))
+mlflow.set_experiment(experiment_id=exp_id)
 
 X, y = load_diabetes(return_X_y=True)
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0)
