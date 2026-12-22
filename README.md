@@ -17,8 +17,8 @@ For how the algorithms work inside (in plain numpy), see [From-ScratchML](https:
 | `07_interpretation` | Permutation importance, partial dependence, SHAP, error analysis | notebook `01-Importance-PDP-SHAP-Errors` |
 | `08_unsupervised` | Clustering, PCA, anomaly detection | notebook `01-Clustering-PCA-Anomalies` |
 | `09_time_series` | Baselines, lag features, ARIMA and ETS, forecasting validation | notebook `01-Baselines-Lags-ARIMA-ETS` |
-| `10_tracking_and_serving` | MLflow runs and registry, serving with FastAPI, drift checks | script `01-MLflow-Tracking.py` |
-| `11_scaling_up` | Spark DataFrames and MLlib, Polars lazy queries | script `01-PySpark-DataFrames-MLlib.py` |
+| `10_tracking_and_serving` | MLflow runs and registry, serving with FastAPI, drift checks | script `01-MLflow-Tracking.py`, notebook `02-Registry-FastAPI-Drift` |
+| `11_scaling_up` | Spark DataFrames and MLlib, Polars lazy queries | script `01-PySpark-DataFrames-MLlib.py`, notebook `02-Polars-Lazy-Queries` |
 | `12_projects` | Three end-to-end projects | planned |
 
 ## Setup and checking
