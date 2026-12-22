@@ -61,6 +61,9 @@ def run_notebook(path, save):
         lines = [l for l in text.strip().splitlines() if l.strip()]
         return "FAIL", lines[-1][:200] if lines else "cell error"
     if save:
+        for cell in nb.cells:
+            if cell.cell_type == "code":   # warnings carry local paths; keep only real results
+                cell.outputs = [o for o in cell.outputs if o.get("name") != "stderr"]
         nbformat.write(nb, path)
     return "PASS", ""
 

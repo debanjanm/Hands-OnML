@@ -11,9 +11,9 @@ For how the algorithms work inside (in plain numpy), see [From-ScratchML](https:
 | `01_workflow` | Framing a problem, baselines, splits, leakage, metrics, cross-validation | notebook `01-Workflow-Baselines-Leakage-CV` |
 | `02_sklearn_core` | Estimator API, `Pipeline`, `ColumnTransformer`, custom transformers, saving models | script `01-Pipelines-And-Model-Selection.py`, notebook `02-Estimators-ColumnTransformer-Persistence` |
 | `03_supervised_models` | Linear, trees, SVM, kNN, naive Bayes, calibration, compared on the same data | notebook `01-Model-Comparison-And-Calibration` |
-| `04_ensembles_and_boosting` | Random forest, gradient boosting, XGBoost, LightGBM, early stopping | planned |
-| `05_feature_engineering` | Encoding, scaling, missing values, dates, text, selection, imbalance | planned |
-| `06_tuning_and_validation` | Grid and random search, Optuna, learning curves, nested and time-aware CV | planned |
+| `04_ensembles_and_boosting` | Random forest, gradient boosting, XGBoost, LightGBM, early stopping | notebook `01-Forests-And-Boosting` |
+| `05_feature_engineering` | Encoding, scaling, missing values, dates, text, selection, imbalance | notebook `01-Encoding-Missing-Dates-Text-Imbalance` |
+| `06_tuning_and_validation` | Grid and random search, Optuna, learning curves, nested and time-aware CV | notebook `01-Search-Nested-CV-Learning-Curves` |
 | `07_interpretation` | Permutation importance, partial dependence, SHAP, error analysis | planned |
 | `08_unsupervised` | Clustering, PCA, anomaly detection | planned |
 | `09_time_series` | Baselines, lag features, ARIMA and ETS, forecasting validation | planned |
